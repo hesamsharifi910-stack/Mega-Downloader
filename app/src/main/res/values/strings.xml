@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mega Downloader</string>
+    <string name="app_version_label">v1</string>
+    <string name="app_developer_label">توسعه‌دهنده: HESAM</string>
+    <string name="header_downloader_by">DOWNLOADER BY</string>
+    <string name="header_hesam">HESAM</string>
+
+    <!-- Navigation & Main Cards -->
+    <string name="nav_downloader">دانلودر</string>
+    <string name="nav_downloads">دانلودها</string>
+    <string name="nav_exit">خروج</string>
+    <string name="nav_help">راهنما</string>
+    <string name="nav_settings">تنظیمات</string>
+    <string name="cd_toggle_theme">تغییر پوسته روشن یا تاریک</string>
+    <string name="cd_back">بازگشت</string>
+    <string name="cd_app_logo">لوگوی Mega Downloader</string>
+    <string name="cd_paste_url">چسباندن لینک از حافظه</string>
+    <string name="cd_clear_url">پاک کردن لینک</string>
+    <string name="cd_more_actions">گزینه‌های بیشتر</string>
+    <string name="cd_copy_url">کپی لینک اصلی</string>
+    <string name="cd_open_settings">باز کردن تنظیمات</string>
+    <string name="cd_platform_instagram">اینستاگرام</string>
+    <string name="cd_platform_youtube">یوتیوب</string>
+    <string name="cd_platform_x">ایکس (توییتر)</string>
+    <string name="cd_platform_tiktok">تیک‌تاک</string>
+    <string name="cd_platform_facebook">فیسبوک</string>
+    <string name="cd_platform_soundcloud">ساندکلاد</string>
+
+    <!-- First Launch Setup -->
+    <string name="setup_step_indicator">مرحله %1$d از %2$d</string>
+    <string name="setup_folder_title">انتخاب پوشه دانلود</string>
+    <string name="setup_folder_desc">برای ذخیره، تغییر نام، حذف و مدیریت فایل‌های دانلودشده توسط Mega Downloader، یک پوشه روی دستگاه انتخاب کنید.</string>
+    <string name="setup_folder_select_btn">انتخاب پوشه دانلود</string>
+    <string name="setup_folder_change_btn">تغییر پوشه</string>
+    <string name="setup_folder_selected">پوشه انتخاب شد: %1$s</string>
+    <string name="setup_folder_error_restricted">اندروید اجازه انتخاب این پوشه را نمی‌دهد. لطفاً پوشه دیگری را انتخاب کنید.</string>
+
+    <string name="setup_notif_title">مجوز اعلان‌ها</string>
+    <string name="setup_notif_desc">اعلان‌ها برای نمایش دقیق وضعیت‌های زیر استفاده می‌شوند:</string>
+    <string name="setup_notif_item_progress">• پیشرفت لحظه‌ای و سرعت دانلود</string>
+    <string name="setup_notif_item_status">• وضعیت دانلود در پس‌زمینه</string>
+    <string name="setup_notif_item_done">• اعلان تکمیل شدن دانلود</string>
+    <string name="setup_notif_item_fail">• اطلاع‌رسانی در صورت بروز خطا</string>
+    <string name="setup_notif_allow_btn">اجازه دادن به اعلان‌ها</string>
+    <string name="setup_notif_granted">مجوز اعلان‌ها فعال است.</string>
+    <string name="setup_notif_denied_note">بدون مجوز اعلان، نمایش پیشرفت دقیق در نوار اعلان در دسترس نخواهد بود. می‌توانید بعداً از تنظیمات سیستم آن را فعال کنید.</string>
+
+    <string name="setup_battery_title">بهینه‌سازی باتری</string>
+    <string name="setup_battery_desc">قرار دادن برنامه در حالت بدون محدودیت مصرف باتری در پس‌زمینه می‌تواند پایداری دانلودهای طولانی را افزایش دهد. این تنظیم اختیاری است.</string>
+    <string name="setup_battery_open_btn">باز کردن تنظیمات باتری</string>
+    <string name="setup_battery_unavailable">تنظیم بهینه‌سازی باتری در این دستگاه در دسترس نیست. می‌توانید به مرحله بعد بروید.</string>
+
+    <string name="setup_name_title">نام شما چیست؟</string>
+    <string name="setup_name_desc">نام شما تنها به‌صورت محلی در دستگاه ذخیره می‌شود تا تجربه شخصی‌سازی‌شده‌تری داشته باشید.</string>
+    <string name="setup_name_hint">نام خود را وارد کنید</string>
+    <string name="setup_name_error">لطفاً نام خود را وارد کنید.</string>
+
+    <string name="setup_welcome_title">%1$s، به دانلودر همه‌کاره خود خوش آمدید.</string>
+    <string name="setup_welcome_intro">در Mega Downloader v1 همه‌چیز ساده، سریع و واقعی است:</string>
+    <string name="setup_welcome_point_1">• لینک (URL) مورد نظر را وارد کنید تا برنامه آن را تحلیل کند.</string>
+    <string name="setup_welcome_point_2">• نوع محتوا (ویدیو، موسیقی، تصویر یا فایل) به‌صورت خودکار تشخیص داده می‌شود.</string>
+    <string name="setup_welcome_point_3">• برای ویدیو و موسیقی، فقط فرمت‌ها و کیفیت‌های موجود نمایش داده می‌شوند.</string>
+    <string name="setup_welcome_point_4">• تصاویر و فایل‌های عمومی بدون انتخاب کیفیت و به‌صورت مستقیم دانلود می‌شوند.</string>
+    <string name="setup_welcome_point_5">• دانلودها در پس‌زمینه ادامه پیدا می‌کنند و پیشرفت آن در اعلان نمایش داده می‌شود.</string>
+    <string name="setup_welcome_point_6">• همه فایل‌های دانلودشده در بخش «دانلودها» قابل جستجو، مرتب‌سازی و مدیریت هستند.</string>
+    <string name="setup_welcome_point_7">• هر زمان به کمک نیاز داشتید، بخش «راهنما» در دسترس است.</string>
+    <string name="setup_understood_btn">متوجه شدم</string>
+    <string name="setup_next_btn">ادامه</string>
+    <string name="setup_prev_btn">قبلی</string>
+    <string name="setup_skip_btn">فعلاً رد شو</string>
+
+    <!-- URL Input & Analysis -->
+    <string name="url_placeholder">یک لینک معتبر وارد کنید</string>
+    <string name="btn_start">شروع</string>
+    <string name="btn_start_download">شروع دانلود</string>
+    <string name="btn_cancel">لغو</string>
+    <string name="btn_retry_from_start">تلاش مجدد از ابتدا</string>
+    <string name="btn_view_open">مشاهده / باز کردن</string>
+    <string name="btn_new_download">دانلود جدید</string>
+    <string name="btn_open_downloads">باز کردن دانلودها</string>
+    <string name="btn_reauthorize_folder">انتخاب مجدد پوشه</string>
+
+    <string name="state_validating">در حال اعتبارسنجی لینک...</string>
+    <string name="state_analyzing">در حال تحلیل لینک...</string>
+    <string name="state_preparing">در حال آماده‌سازی...</string>
+    <string name="state_downloading">در حال دانلود...</string>
+    <string name="state_processing">در حال پردازش...</string>
+    <string name="state_verifying">در حال تأیید نهایی فایل...</string>
+    <string name="state_completed">دانلود با موفقیت تکمیل شد.</string>
+    <string name="state_failed">دانلود ناموفق بود</string>
+    <string name="state_cancelled">دانلود لغو شد و فایل‌های موقت پاک شدند.</string>
+    <string name="active_download_locked">یک دانلود در حال انجام است. تا پایان آن نمی‌توانید دانلود جدیدی شروع کنید.</string>
+
+    <string name="content_type_video">ویدیو</string>
+    <string name="content_type_audio">موسیقی / صدا</string>
+    <string name="content_type_image">تصویر</string>
+    <string name="content_type_file">فایل</string>
+
+    <string name="label_format">فرمت</string>
+    <string name="label_quality">کیفیت</string>
+    <string name="label_direct_download_note">این محتوا بدون نیاز به انتخاب فرمت یا کیفیت به‌صورت مستقیم دانلود می‌شود.</string>
+    <string name="label_unknown_size">نامشخص</string>
+    <string name="label_selected">انتخاب‌شده</string>
+    <string name="label_available_only_note">تنها گزینه‌هایی که واقعاً در منبع یافت شده‌اند نمایش داده می‌شوند.</string>
+    <string name="label_notif_permission_banner">برای نمایش پیشرفت دقیق دانلود در نوار اعلان، فعال‌سازی مجوز اعلان‌ها پیشنهاد می‌شود.</string>
+    <string name="btn_grant_notif">فعال‌سازی</string>
+
+    <!-- Errors (Spec Section 35) -->
+    <string name="error_empty_url">لطفاً یک لینک وارد کنید.</string>
+    <string name="error_invalid_url">این لینک قابل پردازش نیست.</string>
+    <string name="error_https_only">برای امنیت بیشتر، فقط لینک‌های امن (HTTPS) پشتیبانی می‌شوند.</string>
+    <string name="error_unsupported_content">این محتوا پشتیبانی نمی‌شود.</string>
+    <string name="error_no_internet">اتصال اینترنت برقرار نیست.</string>
+    <string name="error_wifi_required">بر اساس تنظیم فعلی، برای دانلود نیاز به اتصال وای‌فای است.</string>
+    <string name="error_storage_full">فضای ذخیره‌سازی کافی نیست.</string>
+    <string name="error_folder_permission">دسترسی به پوشه دانلود مورد نیاز است.</string>
+    <string name="error_private_link">لینک به دسترسی خصوصی نیاز دارد و در نسخهٔ فعلی پشتیبانی نمی‌شود.</string>
+    <string name="error_download_failed_restart">دانلود ناموفق بود. در تلاش بعدی، دانلود از ابتدا شروع می‌شود.</string>
+    <string name="error_no_app_to_open">برنامه‌ای برای باز کردن این فایل یافت نشد.</string>
+    <string name="error_rename_invalid">نام فایل نامعتبر است.</string>
+    <string name="error_rename_failed">تغییر نام فایل انجام نشد.</string>
+    <string name="error_delete_failed">حذف فایل از حافظه انجام نشد.</string>
+    <string name="error_file_missing">فایل در پوشه دانلود یافت نشد.</string>
+    <string name="error_engine_init">راه‌اندازی موتور دانلود داخلی ناموفق بود.</string>
+    <string name="error_update_failed">به‌روزرسانی کتابخانه انجام نشد. اتصال اینترنت را بررسی کنید.</string>
+    <string name="error_update_verification_failed">اعتبارسنجی فایل به‌روزرسانی ناموفق بود.</string>
+    <string name="error_update_rollback">به‌روزرسانی کتابخانه انجام نشد. نسخهٔ قبلی حفظ شد.</string>
+    <string name="error_update_unsupported_abi">نسخهٔ سازگار برای این دستگاه موجود نیست.</string>
+    <string name="msg_url_copied">لینک در حافظه کپی شد.</string>
+    <string name="msg_log_copied">گزارش موتور در حافظه کپی شد.</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">وضعیت و پیشرفت دانلودها</string>
+    <string name="notif_channel_desc">نمایش پیشرفت لحظه‌ای، سرعت، تکمیل یا خطای دانلودها</string>
+    <string name="notif_status_downloading">وضعیت: در حال دانلود...</string>
+    <string name="notif_status_preparing">وضعیت: در حال آماده‌سازی...</string>
+    <string name="notif_status_processing">وضعیت: در حال پردازش...</string>
+    <string name="notif_status_completed">وضعیت: دانلود تکمیل شد</string>
+    <string name="notif_status_failed">وضعیت: دانلود ناموفق بود</string>
+    <string name="notif_action_cancel">لغو</string>
+
+    <!-- Downloads Screen -->
+    <string name="downloads_title">دانلودها</string>
+    <string name="downloads_search_hint">جستجو بر اساس نام فایل...</string>
+    <string name="downloads_category_all">همه</string>
+    <string name="downloads_category_videos">ویدیوها</string>
+    <string name="downloads_category_music">موسیقی</string>
+    <string name="downloads_category_images">تصاویر</string>
+    <string name="downloads_category_files">فایل‌ها</string>
+    <string name="downloads_sort_label">مرتب‌سازی: %1$s</string>
+    <string name="sort_date">تاریخ</string>
+    <string name="sort_size">حجم</string>
+    <string name="sort_name">نام</string>
+    <string name="downloads_empty_title">هنوز فایلی دانلود نشده است</string>
+    <string name="downloads_empty_desc">فایل‌هایی که با Mega Downloader دریافت کنید فقط در این بخش نمایش داده می‌شوند.</string>
+    <string name="downloads_search_empty_title">نتیجه‌ای یافت نشد</string>
+    <string name="downloads_search_empty_desc">فایلی با عبارت جستجو‌شده در این دسته‌بندی وجود ندارد.</string>
+    <string name="downloads_file_missing_badge">فایل در حافظه یافت نشد</string>
+
+    <!-- File Actions -->
+    <string name="action_open">باز کردن / مشاهده</string>
+    <string name="action_share">اشتراک‌گذاری</string>
+    <string name="action_rename">تغییر نام</string>
+    <string name="action_info">اطلاعات</string>
+    <string name="action_delete">حذف</string>
+    <string name="dialog_rename_title">تغییر نام فایل</string>
+    <string name="dialog_rename_hint">نام جدید فایل</string>
+    <string name="dialog_save">ذخیره</string>
+    <string name="dialog_close">بستن</string>
+    <string name="dialog_delete_title">حذف فایل</string>
+    <string name="dialog_delete_msg">آیا مطمئن هستید که می‌خواهید «%1$s» را به‌طور کامل حذف کنید؟</string>
+    <string name="dialog_info_title">اطلاعات فایل</string>
+    <string name="info_file_name">نام فایل</string>
+    <string name="info_file_size">حجم فایل</string>
+    <string name="info_file_type">نوع فایل</string>
+    <string name="info_format">فرمت</string>
+    <string name="info_quality">کیفیت</string>
+    <string name="info_duration">مدت زمان</string>
+    <string name="info_engine_version">موتور دریافت</string>
+    <string name="info_date">تاریخ دانلود</string>
+    <string name="info_local_path">مسیر ذخیره محلی</string>
+    <string name="info_original_url">لینک اصلی دانلود</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">تنظیمات</string>
+    <string name="settings_section_download">تنظیمات دانلود</string>
+    <string name="settings_section_appearance">ظاهر</string>
+    <string name="settings_section_storage">حافظه</string>
+    <string name="settings_section_history">تاریخچه</string>
+    <string name="settings_section_engine">موتور دانلود و کتابخانه‌ها</string>
+    <string name="settings_ytdlp_version_title">yt-dlp (انتشار رسمی GitHub)</string>
+    <string name="settings_ffmpeg_version_title">FFmpeg (نسخه اندرویدی بسته‌بندی‌شده)</string>
+    <string name="settings_ffprobe_version_title">ffprobe</string>
+    <string name="settings_abi_title">معماری دستگاه (ABI)</string>
+    <string name="settings_ffmpeg_source_only_note">مخزن رسمی github.com/ffmpeg/ffmpeg فقط کد منبع دارد؛ نسخهٔ سازگار خارجی برای این دستگاه موجود نیست و از نسخه اندرویدی بسته‌بندی‌شده استفاده می‌شود.</string>
+    <string name="settings_ytdlp_version_unknown">نامشخص</string>
+    <string name="settings_version_bundled">بسته‌بندی‌شده</string>
+    <string name="settings_ytdlp_last_updated">آخرین به‌روزرسانی موفق: %1$s</string>
+    <string name="settings_last_check_time">آخرین بررسی: %1$s</string>
+    <string name="settings_last_update_summary">آخرین وضعیت: %1$s</string>
+    <string name="settings_update_libraries_btn">به‌روزرسانی کتابخانه‌ها</string>
+    <string name="settings_update_checking">در حال بررسی نسخه جدید از GitHub...</string>
+    <string name="settings_update_downloading">در حال دریافت فایل (%1$d%%)...</string>
+    <string name="settings_update_verifying">در حال اعتبارسنجی SHA-256...</string>
+    <string name="settings_update_validating">در حال نصب و راستی‌آزمایی موتور...</string>
+    <string name="settings_update_up_to_date">کتابخانه yt-dlp هم‌اکنون به‌روز است.</string>
+    <string name="settings_update_done">%1$s با موفقیت از %2$s به %3$s به‌روزرسانی و تأیید شد.</string>
+    <string name="settings_update_blocked_active">تا پایان دانلود فعال، امکان به‌روزرسانی وجود ندارد.</string>
+    <string name="settings_update_retry_btn">تلاش مجدد</string>
+    <string name="settings_update_success_title">به‌روزرسانی تأیید شد</string>
+    <string name="settings_update_error_title">به‌روزرسانی ناموفق بود</string>
+    <string name="settings_update_verification_title">خطای اعتبارسنجی امنیتی</string>
+    <string name="settings_update_abi_title">معماری ناسازگار</string>
+    <string name="settings_update_uptodate_title">نسخه شما به‌روز است</string>
+    <string name="settings_update_check_again">بررسی مجدد</string>
+    <string name="settings_update_note">به‌روزرسانی yt-dlp با بررسی SHA2-256SUMS و بازگشت خودکار در صورت خطا برای نصب‌های مستقل (APK) انجام می‌شود.</string>
+
+    <string name="settings_debug_log_toggle">نمایش گزارش داخلی موتور</string>
+    <string name="settings_debug_log_desc">ثبت خروجی پنهان ترمینال داخلی فقط برای عیب‌یابی (پیش‌فرض خاموش)</string>
+    <string name="settings_view_log_btn">مشاهده گزارش موتور</string>
+    <string name="dialog_runner_log_title">گزارش داخلی موتور</string>
+    <string name="dialog_runner_log_empty">هنوز گزارشی ثبت نشده است.</string>
+    <string name="btn_copy">کپی</string>
+
+    <string name="settings_section_about">درباره برنامه</string>
+
+    <string name="settings_folder_title">پوشه دانلود</string>
+    <string name="settings_folder_not_set">انتخاب نشده</string>
+    <string name="settings_folder_revoked">دسترسی قطع شده — برای انتخاب مجدد لمس کنید</string>
+    <string name="settings_folder_change">تغییر یا مجوزدهی مجدد پوشه</string>
+    <string name="settings_default_video_quality">کیفیت پیش‌فرض ویدیو</string>
+    <string name="settings_default_audio_quality">کیفیت پیش‌فرض صدا</string>
+    <string name="settings_network_policy">سیاست اینترنت</string>
+    <string name="network_wifi_and_mobile">وای‌فای و اینترنت همراه</string>
+    <string name="network_wifi_only">فقط وای‌فای</string>
+
+    <string name="settings_theme_mode">حالت نمایش</string>
+    <string name="theme_light">روشن</string>
+    <string name="theme_dark">تاریک</string>
+    <string name="settings_bg_animation">انیمیشن نور پس‌زمینه</string>
+    <string name="settings_bg_animation_desc">حرکت نرم و سبک نورهای سبز، بنفش، آبی و زرد</string>
+    <string name="settings_clear_history">پاک کردن تاریخچه دانلودها</string>
+    <string name="settings_clear_history_desc">فقط فهرست سوابق داخل برنامه پاک می‌شود و فایل‌های روی حافظه باقی می‌مانند.</string>
+    <string name="dialog_clear_history_title">پاک کردن تاریخچه</string>
+    <string name="dialog_clear_history_msg">آیا از پاک کردن تمام سوابق نمایش‌داده‌شده در بخش دانلودها مطمئن هستید؟ فایل‌های ذخیره‌شده در پوشه دانلود حذف نمی‌شوند.</string>
+    <string name="btn_clear">پاک کردن</string>
+    <string name="msg_history_cleared">تاریخچه دانلودها پاک شد.</string>
+
+    <string name="about_app_name">Mega Downloader</string>
+    <string name="about_version">نسخه: v1</string>
+    <string name="about_developer">توسعه‌دهنده: HESAM</string>
+    <string name="about_engine_note">مجهز به موتور داخلی پنهان yt-dlp و FFmpeg همراه با دانلود مستقیم HTTPS برای تصاویر و فایل‌ها.</string>
+
+    <!-- Batch Downloads & Speed Display -->
+    <string name="mode_single">دانلود تکی</string>
+    <string name="mode_batch">دانلود دسته‌ای</string>
+    <string name="batch_input_hint">هر لینک HTTPS را در یک خط جداگانه وارد کنید...</string>
+    <string name="batch_add_to_queue">افزودن به صف</string>
+    <string name="batch_start_queue">شروع صف</string>
+    <string name="batch_stop_queue">توقف صف</string>
+    <string name="batch_skip_current">رد شدن از مورد فعلی</string>
+    <string name="batch_clear_finished">پاک کردن پایان‌یافته‌ها</string>
+    <string name="batch_queue_title">صف دانلود دسته‌ای</string>
+    <string name="batch_queue_progress">%1$d از %2$d تکمیل شده</string>
+    <string name="batch_active_index">مورد %1$d از %2$d</string>
+    <string name="batch_valid_count">%1$d لینک معتبر</string>
+    <string name="batch_invalid_count">%1$d نامعتبر</string>
+    <string name="batch_duplicate_count">%1$d تکراری</string>
+    <string name="batch_added_toast">لینک‌های معتبر به صف اضافه شدند.</string>
+    <string name="batch_no_valid_urls">هیچ لینک HTTPS معتبری در متن یافت نشد.</string>
+    <string name="batch_locked_by_single">یک دانلود تکی در حال انجام است. ابتدا آن را به پایان برسانید.</string>
+    <string name="batch_locked_by_queue">صف دانلود دسته‌ای در حال اجراست.</string>
+    <string name="batch_default_quality_note">برای هر لینک در صف، کیفیت پیش‌فرض تنظیمات به‌صورت خودکار انتخاب می‌شود.</string>
+    <string name="batch_status_pending">در انتظار</string>
+    <string name="batch_status_completed">تکمیل شد</string>
+    <string name="batch_status_failed">ناموفق</string>
+    <string name="batch_status_cancelled">لغو شد</string>
+    <string name="cd_remove_queue_item">حذف از صف</string>
+    <string name="cd_retry_queue_item">تلاش مجدد این لینک</string>
+    <string name="cd_toggle_speed_unit">تغییر واحد نمایش سرعت</string>
+    <string name="label_eta">زمان باقی‌مانده: %1$s</string>
+    <string name="label_speed_peak">اوج: %1$s</string>
+    <string name="label_speed_chart">نمودار لحظه‌ای سرعت</string>
+    <string name="label_speed_waiting">در انتظار داده سرعت...</string>
+    <string name="settings_speed_unit">واحد نمایش سرعت</string>
+    <string name="speed_unit_mb_s">MB/s (مگابایت بر ثانیه)</string>
+    <string name="speed_unit_mbps">Mbps (مگابیت بر ثانیه)</string>
+
+    <!-- Help Screen -->
+    <string name="help_title">راهنما</string>
+</resources>
