@@ -15,6 +15,7 @@ import com.yausername.ffmpeg.FFmpeg
 import com.yausername.youtubedl_android.YoutubeDL
 import com.yausername.youtubedl_android.YoutubeDLException
 import com.yausername.youtubedl_android.YoutubeDLRequest
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -63,7 +64,6 @@ class HiddenEngineRunner(private val context: Context) {
 
     private val initMutex = Mutex()
     private var isInitialized = false
-    private var initFailed = false
 
     private val _logLines = MutableStateFlow<List<String>>(emptyList())
     val logLines: StateFlow<List<String>> = _logLines.asStateFlow()
@@ -80,7 +80,6 @@ class HiddenEngineRunner(private val context: Context) {
 
     suspend fun ensureInitialized(): Boolean = initMutex.withLock {
         if (isInitialized) return@withLock true
-        if (initFailed) return@withLock false
         withContext(Dispatchers.IO) {
             try {
                 appendLog("Initializing embedded yt-dlp runtime...")
@@ -96,13 +95,15 @@ class HiddenEngineRunner(private val context: Context) {
                         "ffmpeg=${versions.ffmpegVersion.ifBlank { "bundled" }}, ffprobe=${versions.ffprobeVersion.ifBlank { "bundled" }}"
                 )
                 true
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: YoutubeDLException) {
-                initFailed = true
-                appendLog("Engine init error: ${sanitizeLine(e.message.orEmpty())}")
+                // Do not latch the failure: a later attempt may succeed
+                // (e.g. after storage is freed or the binary is updated).
+                appendLog("Engine init error: ${e::class.simpleName}: ${sanitizeLine(e.message.orEmpty())}")
                 false
             } catch (e: Throwable) {
-                initFailed = true
-                appendLog("Unexpected init failure: ${e::class.simpleName}")
+                appendLog("Unexpected init failure: ${e::class.simpleName}: ${sanitizeLine(e.message.orEmpty())}")
                 false
             }
         }
@@ -243,13 +244,15 @@ class HiddenEngineRunner(private val context: Context) {
                 appendLog("No usable formats found in metadata.")
                 AnalysisResult.Error(DownloadError(R.string.error_unsupported_content))
             }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: YoutubeDLException) {
             val msg = e.message.orEmpty()
-            appendLog("Analysis failed: ${sanitizeLine(msg)}")
+            appendLog("Analysis failed: ${e::class.simpleName}: ${sanitizeLine(msg)}")
             AnalysisResult.Error(mapEngineError(msg))
         } catch (e: Throwable) {
-            appendLog("Analysis error: ${e::class.simpleName}")
-            AnalysisResult.Error(DownloadError(R.string.error_unsupported_content))
+            appendLog("Analysis error: ${e::class.simpleName}: ${sanitizeLine(e.message.orEmpty())}")
+            AnalysisResult.Error(mapEngineError(e.message.orEmpty()))
         }
     }
 
@@ -393,12 +396,14 @@ class HiddenEngineRunner(private val context: Context) {
                 ?: option.mimeType.ifBlank { "application/octet-stream" }
             appendLog("Job $processId verified output (${FormatUtils.formatBytes(outputFile.length())})")
             YtDlpDownloadResult.Success(outputFile, mime)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: YoutubeDLException) {
-            appendLog("Job $processId failed: ${sanitizeLine(e.message.orEmpty())}")
+            appendLog("Job $processId failed: ${e::class.simpleName}: ${sanitizeLine(e.message.orEmpty())}")
             YtDlpDownloadResult.Failed(mapEngineError(e.message.orEmpty()))
         } catch (e: Throwable) {
-            appendLog("Job $processId error: ${e::class.simpleName}")
-            YtDlpDownloadResult.Failed(DownloadError(R.string.error_download_failed_restart))
+            appendLog("Job $processId error: ${e::class.simpleName}: ${sanitizeLine(e.message.orEmpty())}")
+            YtDlpDownloadResult.Failed(mapEngineError(e.message.orEmpty()))
         }
     }
 
@@ -472,10 +477,13 @@ class HiddenEngineRunner(private val context: Context) {
         for (height in sortedHeights) {
             val exts = heightsByExt[height].orEmpty()
             for (ext in exts) {
+                // height<= (not exact height=) so a missing exact rendition
+                // falls back to the closest lower one instead of failing with
+                // "Requested format is not available"; final /best is a last resort.
                 val selector = if (ext == "webm") {
-                    "bestvideo[height=$height][ext=webm]+bestaudio[ext=webm]/bestvideo[height=$height]+bestaudio/best[height=$height]"
+                    "bestvideo[height<=$height][ext=webm]+bestaudio[ext=webm]/bestvideo[height<=$height]+bestaudio/best[height<=$height]/best"
                 } else {
-                    "bestvideo[height=$height][ext=mp4]+bestaudio[ext=m4a]/bestvideo[height=$height]+bestaudio/best[height=$height]"
+                    "bestvideo[height<=$height][ext=mp4]+bestaudio[ext=m4a]/bestvideo[height<=$height]+bestaudio/best[height<=$height]/best"
                 }
                 val approxVideoSize = bestSizeByKey["${height}_$ext"]
                 val totalEstimate = if (approxVideoSize != null) {
@@ -596,7 +604,19 @@ class HiddenEngineRunner(private val context: Context) {
             lower.contains("network") || lower.contains("unable to resolve") ||
                 lower.contains("timed out") || lower.contains("connection") ->
                 DownloadError(R.string.error_no_internet)
-            lower.contains("no space") ->
+            lower.contains("requested format is not available") ||
+                lower.contains("format is not available") ||
+                lower.contains("no video formats") ->
+                DownloadError(R.string.error_format_unavailable)
+            lower.contains("ffmpeg") || lower.contains("ffprobe") ||
+                lower.contains("postprocessing") || lower.contains("merging") ||
+                lower.contains("conversion failed") ->
+                DownloadError(R.string.error_ffmpeg_processing)
+            lower.contains("video unavailable") || lower.contains("removed") ||
+                lower.contains("not available in your country") ||
+                lower.contains("geo") ->
+                DownloadError(R.string.error_unsupported_content)
+            lower.contains("no space") || lower.contains("storage") ->
                 DownloadError(R.string.error_storage_full)
             else ->
                 DownloadError(R.string.error_download_failed_restart)

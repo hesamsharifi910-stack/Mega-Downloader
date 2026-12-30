@@ -117,6 +117,8 @@
     <string name="error_folder_permission">دسترسی به پوشه دانلود مورد نیاز است.</string>
     <string name="error_private_link">لینک به دسترسی خصوصی نیاز دارد و در نسخهٔ فعلی پشتیبانی نمی‌شود.</string>
     <string name="error_download_failed_restart">دانلود ناموفق بود. در تلاش بعدی، دانلود از ابتدا شروع می‌شود.</string>
+    <string name="error_format_unavailable">کیفیت انتخاب‌شده برای این لینک موجود نیست. کیفیت دیگری را امتحان کنید.</string>
+    <string name="error_ffmpeg_processing">پردازش نهایی فایل (FFmpeg) ناموفق بود. قالب دیگری را امتحان کنید.</string>
     <string name="error_no_app_to_open">برنامه‌ای برای باز کردن این فایل یافت نشد.</string>
     <string name="error_rename_invalid">نام فایل نامعتبر است.</string>
     <string name="error_rename_failed">تغییر نام فایل انجام نشد.</string>

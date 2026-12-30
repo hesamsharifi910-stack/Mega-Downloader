@@ -682,6 +682,10 @@ class DownloadCoordinator(
                             output.flush()
                             true
                         } ?: false
+                    }.onFailure { err ->
+                        hiddenEngineRunner.appendExternalLog(
+                            "Export to download folder failed: ${err::class.simpleName}: ${err.message.orEmpty()}"
+                        )
                     }.getOrDefault(false)
 
                     val verifiedSize = SafStorageHelper.getDocumentSize(context, targetDoc.uri.toString())
@@ -997,15 +1001,24 @@ class DownloadCoordinator(
         } catch (cancel: CancellationException) {
             cleanupPartial(createdDoc)
             throw cancel
-        } catch (_: UnknownHostException) {
+        } catch (e: UnknownHostException) {
+            hiddenEngineRunner.appendExternalLog(
+                "Direct download DNS failure: ${e::class.simpleName}: ${e.message.orEmpty()}"
+            )
             cleanupPartial(createdDoc)
             failDownload(DownloadError(R.string.error_no_internet), media.originalUrl, finalName, batchItemId)
             return false
-        } catch (_: SocketTimeoutException) {
+        } catch (e: SocketTimeoutException) {
+            hiddenEngineRunner.appendExternalLog(
+                "Direct download timeout: ${e::class.simpleName}: ${e.message.orEmpty()}"
+            )
             cleanupPartial(createdDoc)
             failDownload(DownloadError(R.string.error_no_internet), media.originalUrl, finalName, batchItemId)
             return false
-        } catch (_: IOException) {
+        } catch (e: IOException) {
+            hiddenEngineRunner.appendExternalLog(
+                "Direct download IO failure: ${e::class.simpleName}: ${e.message.orEmpty()}"
+            )
             cleanupPartial(createdDoc)
             if (activeCall?.isCanceled() == true || skipCurrentRequested || stopBatchRequested) {
                 if (batchItemId != null) markBatchItemCancelled(batchItemId)
@@ -1033,14 +1046,20 @@ class DownloadCoordinator(
             is AnalysisResult.Success -> directResult
             is AnalysisResult.Error -> {
                 val errRes = directResult.error.messageRes
+                // HTTP analysis is only a fast path. Sites that reject plain
+                // HEAD/GET (403, no og:video, redirects, ...) must still get a
+                // real yt-dlp analysis attempt instead of failing outright.
                 if (
-                    errRes == R.string.error_unsupported_content ||
-                    errRes == R.string.error_private_link ||
-                    errRes == R.string.error_invalid_url
+                    errRes == R.string.error_invalid_url ||
+                    errRes == R.string.error_https_only ||
+                    errRes == R.string.error_empty_url
                 ) {
-                    hiddenEngineRunner.analyzeUrl(url)
-                } else {
                     directResult
+                } else {
+                    hiddenEngineRunner.appendExternalLog(
+                        "HTTP analysis failed (res=$errRes); falling back to yt-dlp analysis."
+                    )
+                    hiddenEngineRunner.analyzeUrl(url)
                 }
             }
         }
